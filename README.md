@@ -1,5 +1,7 @@
-[README.md](https://github.com/user-attachments/files/28014418/README.md)
 # From Raw Detections to Real Intelligence
+
+> **In short (English):** a retail-intelligence pipeline that turns 250,015 anonymous computer-vision detections into an audited weekly report. Deterministic pandas code reconstructs customer journeys and computes the metrics; a local Llama 3.2:1B model (via Ollama, JSON mode) only ever reads those aggregated metrics — never the raw data — and writes the report with grounded prompting. Prompt versions v1 (naive zero-shot) → v2 (structured) → v3 (grounded few-shot) were compared as a prompt ablation, with schema validation, grounding checks and reproducibility controls. This is grounded generation over pre-computed metrics, **not RAG** (no retrieval, embeddings or vector store). The quality report records an orphan-proxy rate of 0.0; that is a proxy metric, not a claim of a 0% orphan rate.
+
 
 Pipeline de inteligência de retalho que transforma 250 015 deteções anónimas de visão computacional num relatório semanal estruturado e auditável, com IA local.
 
@@ -67,9 +69,9 @@ Cada fase comunica estritamente via sistema de ficheiros — qualquer módulo po
 
 ### 1\. Clonar e preparar o ambiente
 
-git clone \<url-do-repositorio\>
+git clone https://github.com/PedroRego-ubi/Pipeline-Retail-Project.git
 
-cd from-raw-detections-to-real-intelligence
+cd Pipeline-Retail-Project
 
 python \-m venv .venv
 
@@ -201,8 +203,3 @@ Estes valores são justificados em detalhe no Relatório Técnico (secções 3 e
 1. **Rigidez paramétrica** — `max_gap_s` é único para toda a loja; secções grandes beneficiariam de janelas dinâmicas.  
 2. **Atribuição gulosa** — o stitcher decide localmente, sem reconciliação retroativa. Em oclusões prolongadas pode fragmentar jornadas. Uma evolução natural seria Viterbi ou min-cost flow.
 
----
-
-## Autor
-
-**Pedro Pereira Rêgo** — nº 55221  
